@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Play JLZ-UNO with friends in a private room.">
+  <title>JLZ-UNO — Play with Friends</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="lobby" class="panel lobby">
+      <div class="brand-mark">JLZ-UNO</div><p class="eyebrow">MULTIPLAYER CARD GAME</p>
+      <h1>Play together.<br><span>Anywhere.</span></h1>
+      <p class="subcopy">Create a room, invite your friends, and be the first to play all your cards.</p>
+      <label for="playerName">Your name</label><input id="playerName" maxlength="12" autocomplete="nickname" placeholder="Enter your name">
+      <div class="lobby-actions"><button id="createRoomBtn" class="primary">Create a room</button><button id="showJoinBtn" class="secondary">Join a room</button></div>
+      <div id="joinFields" class="join-fields hidden"><label for="roomIdInput">Room code</label><input id="roomIdInput" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button id="joinRoomBtn" class="primary">Join game</button></div>
+      <p id="errorMsg" class="message" role="status"></p>
+      <p class="fine-print">Uno-inspired fan game · 2–4 players</p>
+    </section>
+
+    <section id="game" class="game-screen hidden">
+      <header class="game-header"><div><div class="brand-small">JLZ-UNO</div><span id="roomInfo" class="room-label">ROOM —</span></div><div id="turnInfo" class="turn-pill">Waiting for players</div><button id="leaveBtn" class="quiet-btn">Leave</button></header>
+      <section class="room-bar"><div><span class="muted">ROOM CODE</span><strong id="roomCode">------</strong></div><button id="copyRoomBtn" class="secondary small">Copy invite code</button></section>
+      <div id="playersArea" class="players-area"></div>
+      <section class="table-area"><div class="table-label">THE TABLE</div><div class="table-cards"><div class="deck-wrap"><button id="drawBtn" class="deck-card" aria-label="Draw a card"><span>UNO</span></button><small>DRAW <b id="deckCount">0</b></small></div><div id="currentCardDisplay" class="uno-card top-card"><span>?</span></div></div><p id="tableMessage" class="table-message">Waiting for the host to start…</p></section>
+      <div class="host-controls"><button id="startGameBtn" class="primary hidden">Start game</button><span id="hostHint" class="muted">Waiting for more players…</span></div>
+      <section class="hand-section"><div class="hand-heading"><h2>Your cards</h2><button id="unoBtn" class="uno-button hidden">UNO!</button></div><div id="myHand" class="hand-area"></div></section>
+      <p id="gameMessage" class="message" role="status"></p>
+    </section>
+  </main>
+  <div id="wildModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wildTitle"><div class="modal-card"><h2 id="wildTitle">Choose a color</h2><div class="color-choices"><button data-color="R" class="pick red" aria-label="Red"></button><button data-color="G" class="pick green" aria-label="Green"></button><button data-color="B" class="pick blue" aria-label="Blue"></button><button data-color="Y" class="pick yellow" aria-label="Yellow"></button></div></div></div>
+  <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><div class="win-icon">🏆</div><h2 id="winnerText">Winner!</h2><p>Great game. Create another room to play again.</p><button id="playAgainBtn" class="primary">Back to lobby</button></div></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/client.js"></script>
+</body></html>
